@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Price Filter</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        label {
+            margin-right: 10px;
+        }
+        input {
+            width: 80px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 5px 10px;
+        }
+        ul {
+            margin-top: 20px;
+        }
+        li {
+            padding: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Filter Products by Price</h2>
+
+<label>Min Price: <input type="number" id="minPrice" placeholder="0" /></label>
+<label>Max Price: <input type="number" id="maxPrice" placeholder="100" /></label>
+<button id="filterBtn">Filter</button>
+
+<ul id="productList"></ul>
+
+<script>
+    // Hardcoded product list
+    const products = [
+        { name: "Apple", price: 50 },
+        { name: "Banana", price: 30 },
+        { name: "Cherry", price: 70 }
+    ];
+
+    // Function to display products
+    function displayProducts(list) {
+        const ul = $("#productList");
+        ul.empty();
+        if (list.length === 0) {
+            ul.append("<li>No products found in this price range.</li>");
+        } else {
+            list.forEach(p => ul.append(`<li>${p.name} ($${p.price})</li>`));
+        }
+    }
+
+    // Display all products initially
+    displayProducts(products);
+
+    // Filter button click handler
+    $("#filterBtn").click(function() {
+        const min = parseFloat($("#minPrice").val()) || 0;
+        const max = parseFloat($("#maxPrice").val()) || Infinity;
+
+        const filtered = products.filter(p => p.price >= min && p.price <= max);
+        displayProducts(filtered);
+    });
+</script>
+
+</body>
+</html>
